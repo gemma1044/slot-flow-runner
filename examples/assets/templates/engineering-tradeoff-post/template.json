@@ -1,0 +1,10 @@
+{
+  "id": "engineering-tradeoff-post/v1",
+  "purpose": "Engineering post template for agent architecture, context budget, and prompt constraint trade-offs",
+  "sections": [
+    "Concrete failure mode",
+    "Why both extremes fail",
+    "Where to lock vs where to loosen",
+    "Runnable code or checklist"
+  ]
+}

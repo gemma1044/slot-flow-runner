@@ -1,0 +1,56 @@
+{
+  "workflow_id": "tech-post-flow",
+  "name": "Engineering Explainer Flow (Planner -> Writer -> Isolated Reviewer -> Human Polish)",
+  "nodes": [
+    {
+      "id": "planner",
+      "name": "Boundary & Angle Planner",
+      "phase": "plan_content",
+      "contract": "contracts/planner.md",
+      "depends_on": [],
+      "skills": [],
+      "allowed_tools": ["asset_search"]
+    },
+    {
+      "id": "writer",
+      "name": "Draft Writer (Loose Creative Band)",
+      "phase": "write_draft",
+      "contract": "contracts/writer.md",
+      "depends_on": ["planner"],
+      "skills": [],
+      "slots": [
+        {
+          "id": "writing_method",
+          "kind": "skill",
+          "max_select": 1,
+          "min_score": 0.2
+        },
+        {
+          "id": "post_template",
+          "kind": "template",
+          "max_select": 1,
+          "min_score": 0.2
+        }
+      ],
+      "allowed_tools": []
+    },
+    {
+      "id": "isolated_reviewer",
+      "name": "Physically Isolated Fact & Logic Reviewer",
+      "phase": "review_evidence",
+      "contract": "contracts/reviewer.md",
+      "depends_on": ["writer"],
+      "skills": ["fact-boundary-check"],
+      "allowed_tools": []
+    },
+    {
+      "id": "human_polish",
+      "name": "Final Human-Voice Polish",
+      "phase": "polish_copy",
+      "contract": "contracts/polish.md",
+      "depends_on": ["isolated_reviewer"],
+      "skills": ["human-polish"],
+      "allowed_tools": []
+    }
+  ]
+}
